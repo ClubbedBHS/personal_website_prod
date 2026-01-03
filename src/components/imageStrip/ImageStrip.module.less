@@ -1,0 +1,128 @@
+@import '../../styles/variables.less';
+
+.stripContainer {
+  height: 20vh;
+  width: 100vw;
+  overflow: hidden; /* Hide overflow */
+  position: relative; /* Provide positioning context for absolutely positioned children */
+  padding: 0px;
+  //margin-bottom: 10px; /* Strip spacing */
+  background-color: @theme-color-blue;
+}
+
+.strip {
+  display: flex; /* Use flex layout for horizontal arrangement */
+  height: 60%;
+  position: relative;
+  left: 0;
+  top: 20%;
+  will-change: transform; /* Optimize animation performance */
+}
+
+.strip_out {
+  display: flex; /* Use flex layout for horizontal arrangement */
+  height: 60%;
+  position: relative;
+  left: 0;
+  top: 20%;
+  will-change: transform; /* Optimize animation performance */
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  pointer-events: none;
+}
+
+.middleStrip {
+  height: 20vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  padding: 0px;
+  background-color: @theme-color-darkblue;
+  transition: transform 0.3s ease;
+  display: flex; /* Add flex layout */
+  align-items: center; /* Vertically center */
+  justify-content: center; /* Horizontally center */
+  cursor: 'pointer';
+
+  .title {
+    text-align: center;
+    font-weight: 400;
+    font-family: Consolas, 'Courier New', monospace;
+    color: aliceblue;
+    //background-color: #001e3f;
+    transition: transform 0.3s ease;
+    padding: 20px 40px; /* Add padding for better background appearance */
+    margin: 0; /* Remove default margin */
+    font-size: 80px;
+    @media (max-width: 1024px) {
+      font-size: 70px;
+    }
+    @media (max-width: 768px) {
+      font-size: 50px;
+      padding: 15px 30px; /* Adjust padding accordingly */
+    }
+    @media (max-width: 480px) {
+      font-size: 40px;
+      padding: 10px 20px;
+    }
+  }
+  .title:hover {
+    transform: scale(1.05); /* Hover effect */
+  }
+}
+
+.middleStrip_fake {
+  height: 20vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  padding: 0px;
+  display: flex; /* Add flex layout */
+  align-items: center; /* Vertically center */
+  justify-content: center; /* Horizontally center */
+}
+
+.middleStrip_out {
+  height: 60px;
+  overflow: hidden;
+  padding: 0px;
+  background-color: @theme-color-darkblue;
+  display: flex; /* Add flex layout */
+  align-items: center; /* Vertically center */
+  justify-content: center; /* Horizontally center */
+  cursor: 'pointer';
+  position: fixed;
+  top: 0px;
+  width: 100%;
+  animation: slideDown 0.5s ease-out forwards;
+  transform-origin: top center;
+}
+
+.imageWrapper {
+  flex: 0 0 auto; /* Prevent image compression */
+  height: 100%;
+  padding: 0 60px; /* Image spacing */
+  transition: transform 0.3s ease; /* Add smooth transition */
+  
+  img {
+    height: 100%;
+    width: auto;
+    object-fit: contain; /* Maintain image aspect ratio */
+    border-radius: 4px; /* Add rounded corners */
+  }
+
+  &:hover {
+    transform: scale(1.05); /* Hover effect */
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

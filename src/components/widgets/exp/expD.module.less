@@ -1,0 +1,71 @@
+@import '../../../styles/variables.less';
+
+.summaryCard {
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  background: @theme-color-darkblue;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.company {
+  margin: 0;
+  font-size: 1.1rem;
+  color: @primary-color;
+}
+
+.position {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #eee;
+  font-weight: 500;
+}
+
+.period {
+  position: absolute;
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: #eee;
+  opacity: 0.8;
+  bottom: 10px;
+}
+
+// Responsive design
+@media (min-width: 1600px) {
+  .summaryCard {
+    height: 85%;
+    padding: 15px;
+  }
+
+  .company {
+    font-size: 1.2rem;
+  }
+
+  .position, .period {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .summaryCard {
+    padding: 10px;
+  }
+
+  .company {
+    font-size: 0.9rem;
+  }
+
+  .position, .period {
+    font-size: 0.8rem;
+  }
+}

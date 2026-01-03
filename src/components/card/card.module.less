@@ -1,0 +1,41 @@
+@import '../../styles/variables.less';
+@import '../../styles/global.less';
+
+.card {
+  aspect-ratio: 1/1;
+  padding: 10px;
+  background: @theme-color-darkblue;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  color: #eee;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 4px 4px rgba(105, 165, 209, 0.5);
+    color: #c7e8ff;
+  }
+}
+
+.wideCard {
+  background: @theme-color-darkblue;
+  grid-column: span 2;
+  aspect-ratio: unset;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  color: #eee;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 4px 4px rgba(105, 165, 209, 0.5);
+    color: #c7e8ff;
+  }
+}
+
+.cardContent {
+  padding: 24px;
+  height: 100%;
+}

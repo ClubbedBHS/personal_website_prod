@@ -1,0 +1,148 @@
+@import '../../../styles/variables.less';
+
+.summaryCard {
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex: 1;
+}
+
+.logo {
+  padding-top: 5px;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.school {
+  margin: 0;
+  font-size: 1.1rem;
+  color: @primary-color;
+}
+
+.major {
+  flex: 1;
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #eee;
+  padding-bottom: 10px;
+}
+
+.meta {
+  position: absolute;
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: #eee;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  opacity: 0.8;
+  bottom: 10px;
+}
+
+/* Modal styles */
+.modalBackdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modalContent {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 24px;
+}
+
+.closeButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+
+  &:hover {
+    color: #333;
+  }
+}
+
+// when extra space exists, center the content and larger font size
+@media (min-width: 1600px) {
+  .summaryCard {
+    height: 85%;
+    font-size: 2rem;
+    top: 10px;
+    bottom: 10px;
+  }
+
+  .logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .school {
+    font-size: 1.2rem;
+  }
+
+  .major {
+    font-size: 1.2rem;
+  }
+
+  .meta {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .summaryCard {
+    left: 0px;
+    bottom: 5px;
+    height: 100%;
+    width: 100%;
+    padding: 5px;
+  }
+
+  .school{
+    font-size: 0.9rem;
+  }
+
+  .major {
+    font-size: 0.8rem;
+  }
+
+  .logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .meta {
+    //position: absolute;
+    font-size: 0.7rem;
+    bottom: 20px;
+  }
+}

@@ -1,0 +1,15 @@
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(200px, 1fr)); // Add minimum width constraint
+  justify-content: center;
+  gap: var(--spacing);
+  width: 100%;
+  margin: 0 auto; // Ensure container is centered
+  margin-bottom: var(--spacing);
+
+  // two columns for mobile screens
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
